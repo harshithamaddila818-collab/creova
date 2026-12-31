@@ -1,0 +1,74 @@
+
+# ==============================
+# CREOVA - Git Ignore
+# ==============================
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials/
+
+# Python environments
+.venv/
+venv/
+env/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+*.log
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node.js and Next.js
+node_modules/
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/next-env.d.ts
+
+# Build directories
+dist/
+build/
+*.egg-info/
+
+# Local backups and temporary files
+_backups/
+*.tmp
+*.temp
+*.bak
+*.pid
+
+# Runtime files
+data/bot_instance.lock
+
+# Local databases
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+
+# Generated media and user uploads
+data/user_uploads/*
+!data/user_uploads/.gitkeep
+
+data/generated_cards/*
+!data/generated_cards/.gitkeep
+
+data/generated_gifs/*
+!data/generated_gifs/.gitkeep
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local testing artifacts

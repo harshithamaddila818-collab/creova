@@ -1,0 +1,70 @@
+﻿C:\Users\Harshitha\OneDrive\Desktop\creova\orchestrator.py:303: from lib.gif_engine import find_ffmpeg
+C:\Users\Harshitha\OneDrive\Desktop\creova\orchestrator.py:304: ffmpeg_exe = find_ffmpeg()
+C:\Users\Harshitha\OneDrive\Desktop\creova\orchestrator.py:305: if ffmpeg_exe:
+C:\Users\Harshitha\OneDrive\Desktop\creova\orchestrator.py:308: ffmpeg_exe, "-y",
+C:\Users\Harshitha\OneDrive\Desktop\creova\orchestrator.py:441: from lib.gif_engine import find_ffmpeg
+C:\Users\Harshitha\OneDrive\Desktop\creova\orchestrator.py:442: ffmpeg_exe = find_ffmpeg()
+C:\Users\Harshitha\OneDrive\Desktop\creova\orchestrator.py:443: if ffmpeg_exe:
+C:\Users\Harshitha\OneDrive\Desktop\creova\orchestrator.py:447: ffmpeg_exe, "-y",
+C:\Users\Harshitha\OneDrive\Desktop\creova\orchestrator.py:971: from lib.gif_engine import find_ffmpeg
+C:\Users\Harshitha\OneDrive\Desktop\creova\orchestrator.py:972: ffmpeg_exe = find_ffmpeg()
+C:\Users\Harshitha\OneDrive\Desktop\creova\orchestrator.py:974: if ffmpeg_exe:
+C:\Users\Harshitha\OneDrive\Desktop\creova\orchestrator.py:978: ffmpeg_exe, "-y",
+C:\Users\Harshitha\OneDrive\Desktop\creova\creova\agents.py:687: gen = ai_media_generator.generate_video_for_post(
+C:\Users\Harshitha\OneDrive\Desktop\creova\creova\api.py:156: "video_engine": bool(ai_media_generator._find_ffmpeg()),
+C:\Users\Harshitha\OneDrive\Desktop\creova\creova\campaign_planner.py:278: gen_media = ai_media_generator.generate_video_for_post(
+C:\Users\Harshitha\OneDrive\Desktop\creova\creova\media_generator.py:92: """Multi-provider AI image & video generator with automatic Brand Logo & Watermark compositing.
+C:\Users\Harshitha\OneDrive\Desktop\creova\creova\media_generator.py:128: "rich natural lighting, ultra sharp focus, no text, no watermark"
+C:\Users\Harshitha\OneDrive\Desktop\creova\creova\media_generator.py:168: saved = db.get_bot_state("brand_watermark_label")
+C:\Users\Harshitha\OneDrive\Desktop\creova\creova\media_generator.py:173: env_label = os.getenv("CREOVA_WATERMARK_TEXT", "").strip()
+C:\Users\Harshitha\OneDrive\Desktop\creova\creova\media_generator.py:179: def _apply_brand_watermark(
+C:\Users\Harshitha\OneDrive\Desktop\creova\creova\media_generator.py:185: """Composite a crisp Brand Logo emblem + frosted watermark pill onto the visual."""
+C:\Users\Harshitha\OneDrive\Desktop\creova\creova\media_generator.py:190: # 1. Subtle bottom gradient scrim so watermark is always legible on bright or dark photos
+C:\Users\Harshitha\OneDrive\Desktop\creova\creova\media_generator.py:262: # Brand / watermark text
+C:\Users\Harshitha\OneDrive\Desktop\creova\creova\media_generator.py:520: apply_watermark: bool = True,
+C:\Users\Harshitha\OneDrive\Desktop\creova\creova\media_generator.py:522: """Generate a JPEG visual sized for the target platform with Brand Logo & Watermark."""
+C:\Users\Harshitha\OneDrive\Desktop\creova\creova\media_generator.py:559: if apply_watermark:
+C:\Users\Harshitha\OneDrive\Desktop\creova\creova\media_generator.py:560: img = self._apply_brand_watermark(img, brand_label=brand_label, logo_path=logo_path)
+C:\Users\Harshitha\OneDrive\Desktop\creova\creova\media_generator.py:578: def _find_ffmpeg() -> Optional[str]:
+C:\Users\Harshitha\OneDrive\Desktop\creova\creova\media_generator.py:579: exe = shutil.which("ffmpeg")
+C:\Users\Harshitha\OneDrive\Desktop\creova\creova\media_generator.py:583: import imageio_ffmpeg
+C:\Users\Harshitha\OneDrive\Desktop\creova\creova\media_generator.py:585: exe = imageio_ffmpeg.get_ffmpeg_exe()
+C:\Users\Harshitha\OneDrive\Desktop\creova\creova\media_generator.py:591: # Fallback for Windows WinGet / manual installs when an older shell PATH lacks ffmpeg
+C:\Users\Harshitha\OneDrive\Desktop\creova\creova\media_generator.py:593: Path.home() / "AppData" / "Local" / "Microsoft" / "WinGet" / "Links" / "ffmpeg.exe",
+C:\Users\Harshitha\OneDrive\Desktop\creova\creova\media_generator.py:594: Path("C:/ffmpeg/bin/ffmpeg.exe"),
+C:\Users\Harshitha\OneDrive\Desktop\creova\creova\media_generator.py:595: Path("C:/Program Files/ffmpeg/bin/ffmpeg.exe"),
+C:\Users\Harshitha\OneDrive\Desktop\creova\creova\media_generator.py:603: for match in winget_packages.rglob("ffmpeg.exe"):
+C:\Users\Harshitha\OneDrive\Desktop\creova\creova\media_generator.py:608: def generate_video_for_post(
+C:\Users\Harshitha\OneDrive\Desktop\creova\creova\media_generator.py:622: """Generate a 6.7s H.264 MP4 Reel/Video (1080x1920 for IG, 1280x720 for LI) with Brand Watermark."""
+C:\Users\Harshitha\OneDrive\Desktop\creova\creova\media_generator.py:623: ffmpeg_exe = self._find_ffmpeg()
+C:\Users\Harshitha\OneDrive\Desktop\creova\creova\media_generator.py:624: if not ffmpeg_exe:
+C:\Users\Harshitha\OneDrive\Desktop\creova\creova\media_generator.py:625: logger.warning("ffmpeg not found; falling back to AI image generation.")
+C:\Users\Harshitha\OneDrive\Desktop\creova\creova\media_generator.py:728: # Apply brand logo & watermark onto every video scene
+C:\Users\Harshitha\OneDrive\Desktop\creova\creova\media_generator.py:729: frame = self._apply_brand_watermark(frame, brand_label=brand_label, logo_path=logo_path)
+C:\Users\Harshitha\OneDrive\Desktop\creova\creova\media_generator.py:736: ffmpeg_exe,
+C:\Users\Harshitha\OneDrive\Desktop\creova\creova\media_generator.py:753: raise RuntimeError(f"ffmpeg failed ({proc.returncode}): {proc.stderr[:250]}")
+C:\Users\Harshitha\OneDrive\Desktop\creova\creova\multi_agents.py:830: gen_media = ai_media_generator.generate_video_for_post(
+C:\Users\Harshitha\OneDrive\Desktop\creova\creova\platform_routes.py:133: class BrandWatermarkRequest(BaseModel):
+C:\Users\Harshitha\OneDrive\Desktop\creova\creova\platform_routes.py:349: # --- Brand Logo & Watermark ---
+C:\Users\Harshitha\OneDrive\Desktop\creova\creova\platform_routes.py:352: label = orch.store.db.get_bot_state("brand_watermark_label") or "CREOVA"
+C:\Users\Harshitha\OneDrive\Desktop\creova\creova\platform_routes.py:359: @router.post("/brand/watermark")
+C:\Users\Harshitha\OneDrive\Desktop\creova\creova\platform_routes.py:360: def set_brand_watermark(req: BrandWatermarkRequest):
+C:\Users\Harshitha\OneDrive\Desktop\creova\creova\platform_routes.py:362: orch.store.db.set_bot_state("brand_watermark_label", clean_label)
+C:\Users\Harshitha\OneDrive\Desktop\creova\creova\platform_routes.py:363: orch.store.add_log("MediaAgent", f"Updated image/video watermark label to '{clean_label}'.", level="success")
+C:\Users\Harshitha\OneDrive\Desktop\creova\creova\platform_routes.py:373: orch.store.add_log("MediaAgent", "Uploaded custom brand logo for image/video watermarks.", level="success")
+C:\Users\Harshitha\OneDrive\Desktop\creova\lib\flux_client.py:131: # 5. Process image with Pillow (crop bottom 32px to ensure zero watermark)
+C:\Users\Harshitha\OneDrive\Desktop\creova\lib\flux_client.py:134: # Crop watermark banner at the very bottom
+C:\Users\Harshitha\OneDrive\Desktop\creova\lib\gif_engine.py:994: def find_ffmpeg():
+C:\Users\Harshitha\OneDrive\Desktop\creova\lib\gif_engine.py:996: import imageio_ffmpeg
+C:\Users\Harshitha\OneDrive\Desktop\creova\lib\gif_engine.py:997: exe = imageio_ffmpeg.get_ffmpeg_exe()
+C:\Users\Harshitha\OneDrive\Desktop\creova\lib\gif_engine.py:1004: res = subprocess.run(["which", "ffmpeg"], capture_output=True, text=True)
+C:\Users\Harshitha\OneDrive\Desktop\creova\lib\gif_engine.py:1013: ffmpeg_exe = find_ffmpeg()
+C:\Users\Harshitha\OneDrive\Desktop\creova\lib\gif_engine.py:1015: if ffmpeg_exe:
+C:\Users\Harshitha\OneDrive\Desktop\creova\lib\gif_engine.py:1017: logger.info(f"Rendering high-fidelity GIF via FFmpeg 2-pass palettegen ({ffmpeg_exe})...")
+C:\Users\Harshitha\OneDrive\Desktop\creova\lib\gif_engine.py:1021: ffmpeg_exe, "-y",
+C:\Users\Harshitha\OneDrive\Desktop\creova\lib\gif_engine.py:1031: ffmpeg_exe, "-y",
+C:\Users\Harshitha\OneDrive\Desktop\creova\lib\gif_engine.py:1040: logger.info(f"Successfully generated pure 2-pass FFmpeg GIF at: {output_gif}")
+C:\Users\Harshitha\OneDrive\Desktop\creova\lib\gif_engine.py:1046: ffmpeg_exe, "-y",
+C:\Users\Harshitha\OneDrive\Desktop\creova\lib\gif_engine.py:1058: logger.warning("FFmpeg not found; falling back to Pillow GIF encoder.")
+C:\Users\Harshitha\OneDrive\Desktop\creova\tests\test_creova_platform.py:271: # 1b. Brand watermark label endpoint updates watermark configuration
+C:\Users\Harshitha\OneDrive\Desktop\creova\tests\test_creova_platform.py:272: wm = self.client.post("/api/brand/watermark", json={"brand_label": "@vibeof_1420"})
