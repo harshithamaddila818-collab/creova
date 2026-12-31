@@ -1,10 +1,10 @@
-﻿services:
+services:
   - type: web
     name: creova-social-agent
     env: python
     plan: free
     buildCommand: pip install -r requirements.txt
-    startCommand: python main.py
+    startCommand: python creova_server.py
     autoDeploy: true
     envVars:
       - key: TELEGRAM_BOT_TOKEN
