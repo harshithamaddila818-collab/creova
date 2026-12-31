@@ -1,4 +1,4 @@
-import os
+﻿import os
 import json
 import logging
 from pathlib import Path
@@ -160,7 +160,7 @@ class KnowledgeVault:
                     f"STRICT INSTRUCTION: Output valid JSON with 'technologies' containing an analysis object for EACH of the {len(batch)} topics above."
                 )
                 system_prompt = """
-You are the Chief AI Systems Analyst for Buxbi.
+You are the Chief AI Systems Analyst for Creova.
 For each technical topic provided, extract deep engineering insight with ZERO marketing fluff.
 Output strictly valid JSON matching this schema:
 {
@@ -220,7 +220,7 @@ Output strictly valid JSON matching this schema:
         # Case 2: Narrative text or single topic
         else:
             system_prompt = """
-You are the Chief AI Systems Analyst and Knowledge Curator for Buxbi.
+You are the Chief AI Systems Analyst and Knowledge Curator for Creova.
 Your mission: Ingest technical documents, framework names, architectural notes, or research papers provided by the engineer (Harshitha).
 You must analyze the content deeply, connect it with outside industry engineering context, and extract actionable, high-signal technical truth.
 
@@ -329,7 +329,7 @@ STRICT CONSTRAINTS:
             return "Knowledge Vault is currently empty. Send me any document (.docx, .pdf, .txt, .md) or tech names to ingest!"
         new_count = sum(1 for t in topics if t.get("status") == "new")
         used_count = len(topics) - new_count
-        lines = [f"📚 <b>Buxbi Knowledge Vault ({len(topics)} topics: {new_count} new, {used_count} posted):</b>\n"]
+        lines = [f"📚 <b>Creova Knowledge Vault ({len(topics)} topics: {new_count} new, {used_count} posted):</b>\n"]
         for i, t in enumerate(topics[:12], 1):
             status_emoji = "🆕" if t.get("status") == "new" else "✅"
             lines.append(f"{i}. {status_emoji} <b>{t.get('name')}</b> ({t.get('category')})\n   • {t.get('summary')}")

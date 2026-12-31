@@ -1,4 +1,4 @@
-import os
+﻿import os
 import json
 import logging
 from pathlib import Path
@@ -20,7 +20,7 @@ DEFAULT_RULES = [
 
 class FeedbackMemory:
     """Persistent memory engine that stores user corrections, critiques, and lessons
-    and injects them into Buxbi's generation and humanizing agents so mistakes are never repeated."""
+    and injects them into Creova's generation and humanizing agents so mistakes are never repeated."""
 
     def __init__(self):
         self.rules: List[str] = list(DEFAULT_RULES)
