@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 LinkedIn Architecture GIF Generator (Production Engine v4.0)
 ============================================================
@@ -1073,7 +1073,7 @@ def export_pure_gif_from_dir(temp_dir: Path, output_gif: str, fps=10):
 def export_pure_gif(frames, output_gif, fps=10):
     import tempfile
     import shutil
-    temp_dir_str = tempfile.mkdtemp(prefix="buxbi_exp_")
+    temp_dir_str = tempfile.mkdtemp(prefix="creova_exp_")
     temp_dir = Path(temp_dir_str)
     try:
         for i, f in enumerate(frames):
@@ -1439,7 +1439,7 @@ Multi-Agent Orchestration
         import shutil
         import gc
 
-        temp_dir_str = tempfile.mkdtemp(prefix="buxbi_render_")
+        temp_dir_str = tempfile.mkdtemp(prefix="creova_render_")
         temp_dir = Path(temp_dir_str)
         try:
             render_frames_to_disk(base_img, paths, theme_key, temp_dir, duration=duration, fps=fps)

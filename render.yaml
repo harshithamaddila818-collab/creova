@@ -1,6 +1,6 @@
-services:
+﻿services:
   - type: web
-    name: buxbi-linkedin-agent
+    name: creova-social-agent
     env: python
     plan: free
     buildCommand: pip install -r requirements.txt

@@ -1,4 +1,4 @@
-import sys
+﻿import sys
 import time
 import logging
 import requests
@@ -61,7 +61,7 @@ class HealthHandler(BaseHTTPRequestHandler):
         from urllib.parse import unquote
         parts = self.path.split("?", 1)[0][len("/dl/"):].split("/")
         file_id = unquote(parts[0]) if parts and parts[0] else ""
-        filename = os.path.basename(unquote(parts[1])) if len(parts) > 1 and parts[1] else "buxbi_media.gif"
+        filename = os.path.basename(unquote(parts[1])) if len(parts) > 1 and parts[1] else "creova_media.gif"
         if not file_id or not config.TELEGRAM_BOT_TOKEN:
             self.send_response(404)
             self.end_headers()
@@ -167,7 +167,7 @@ class HealthHandler(BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header("Content-Type", "application/json")
         self.end_headers()
-        self.wfile.write(b'{"status":"healthy","agent":"Buxbi","uptime":"24/7"}')
+        self.wfile.write(b'{"status":"healthy","agent":"Creova","uptime":"24/7"}')
 
     def log_message(self, format, *args):
         pass
@@ -326,7 +326,7 @@ def poll_telegram_updates():
 
                             if text == "/start" or text == "/help":
                                 help_text = (
-                                    "👋 <b>Hey Harshitha! I'm Buxbi, your autonomous LinkedIn Gen AI partner.</b>\n\n"
+                                    "👋 <b>Hey Harshitha! I'm Creova, your autonomous LinkedIn Gen AI partner.</b>\n\n"
                                     "Here is what we can do together:\n"
                                     "• <b>Chat with me:</b> Ask me any question, tell me what to post about, or give me feedback!\n"
                                     "• <b>Send an image:</b> Send me any photo/GIF directly here, and I'll attach it to your current post draft.\n"
@@ -348,7 +348,7 @@ def poll_telegram_updates():
 def main():
     global _SCHEDULER_STARTED
     if not acquire_single_instance_lock():
-        logger.error("Another local BuxBi bot instance is already running (data/bot_instance.lock). Exiting.")
+        logger.error("Another local Creova bot instance is already running (data/bot_instance.lock). Exiting.")
         sys.exit(1)
 
     logger.info("Initializing LinkedIn Gen AI Autonomous Multi-Agent System...")

@@ -1,4 +1,4 @@
-import os
+﻿import os
 import re
 import logging
 import requests
@@ -38,7 +38,7 @@ class TelegramBot:
             {"command": "ig", "description": "Publish latest post to Instagram"},
             {"command": "connections", "description": "Get 3 connection leads and notes"},
             {"command": "repurpose", "description": "Repurpose URL/article/text to post"},
-            {"command": "learn", "description": "Teach Buxbi a tech, document, or rule"},
+            {"command": "learn", "description": "Teach Creova a tech, document, or rule"},
             {"command": "topics", "description": "View stored Knowledge Vault topics"},
             {"command": "intimate", "description": "Trigger weekly knowledge refresh"},
             {"command": "status", "description": "Check 24/7 cloud container status"},
@@ -316,7 +316,7 @@ class TelegramBot:
             dl_section = (
                 f"\n📥 <b>Master High-Resolution GIF (Engine Script Generated):</b>\n"
                 f"🔗 <a href=\"{download_url}\">Click here to Download Master 2800x1600 GIF</a>\n"
-                f"<i>💡 Download to review or edit, then send it back to BuxBi right here in chat to combine with this post!</i>\n"
+                f"<i>💡 Download to review or edit, then send it back to Creova right here in chat to combine with this post!</i>\n"
             )
 
         message_html = (
@@ -450,7 +450,7 @@ class TelegramBot:
     def send_weekly_intimation(self, chat_id: Optional[str] = None):
         """Send proactive weekly prompt to Harshitha requesting new documents, technologies, or insights."""
         msg = (
-            "🧠 <b>BUXBI WEEKLY KNOWLEDGE REFRESH</b>\n\n"
+            "🧠 <b>CREOVA WEEKLY KNOWLEDGE REFRESH</b>\n\n"
             "Hey Harshitha! To ensure our daily LinkedIn content stays unmatched in technical depth and strictly ahead of the curve, "
             "what new technologies, frameworks, or production lessons should we master this week?\n\n"
             "<b>How you can feed me new insights:</b>\n"

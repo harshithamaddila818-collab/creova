@@ -1,4 +1,4 @@
-import re
+﻿import re
 import os
 import time
 import uuid
@@ -332,7 +332,7 @@ class AgentOrchestrator:
     ) -> bool:
         """Atomically claim a post in DB and submit to Publora at most once."""
         post_id = post["id"]
-        idempotency_key = f"buxbi-post-{post_id}-{uuid.uuid4().hex[:12]}"
+        idempotency_key = f"creova-post-{post_id}-{uuid.uuid4().hex[:12]}"
 
         claimed_post = db.claim_post_for_publishing(post_id, idempotency_key=idempotency_key)
         if not claimed_post:
@@ -499,7 +499,7 @@ class AgentOrchestrator:
             )
             return False
 
-        idempotency_key = f"buxbi-ig-{post_id}-{uuid.uuid4().hex[:12]}"
+        idempotency_key = f"creova-ig-{post_id}-{uuid.uuid4().hex[:12]}"
         claimed_post = db.claim_post_for_instagram(post_id, idempotency_key=idempotency_key)
         if not claimed_post:
             current = db.get_post(post_id) or {}
@@ -1144,7 +1144,7 @@ class AgentOrchestrator:
             rule_text = re.sub(r'^(?:/learn|learn)[:\s]*', '', text, flags=re.IGNORECASE).strip()
             if not rule_text:
                 telegram_bot.send_message(
-                    "🧠 <b>How to teach Buxbi:</b>\n\n"
+                    "🧠 <b>How to teach Creova:</b>\n\n"
                     "• <b>Teach New Tech:</b> <code>/learn AI Guardrails, Synthetic Data, MCP vs Function Calling</code>\n"
                     "• <b>Paste Topic Lists:</b> Paste multiple topics directly as text into this chat.\n"
                     "• <b>Send Documents:</b> Send any Word (.docx), PDF, or text file directly.\n"
@@ -1258,7 +1258,7 @@ class AgentOrchestrator:
                 "• <code>/post</code> — Publish latest post to LinkedIn\n"
                 "• <code>/connections</code> — Get 3 relevant Gen AI leaders + custom notes\n"
                 "• <code>/repurpose &lt;url/text&gt;</code> — Turn an article or notes into a LinkedIn post\n"
-                "• <code>/learn &lt;tech or rule&gt;</code> — Teach Buxbi a technology, document, or rule\n"
+                "• <code>/learn &lt;tech or rule&gt;</code> — Teach Creova a technology, document, or rule\n"
                 "• <code>/topics</code> — View all topics currently in the Knowledge Vault\n"
                 "• <code>/intimate</code> — Trigger the weekly knowledge refresh prompt\n"
                 "• <code>/status</code> — View 24/7 cloud container health and active draft\n\n"
@@ -1277,7 +1277,7 @@ class AgentOrchestrator:
                     next_run_str = job.next_run_time.strftime("%A, %d %b %Y at %I:%M %p %Z")
 
             status_text = (
-                "<b>🟢 BuxBi Status: ACTIVE &amp; 24/7 MONITORING</b>\n\n"
+                "<b>🟢 Creova Status: ACTIVE &amp; 24/7 MONITORING</b>\n\n"
                 f"• <b>Morning Schedule:</b> {next_run_str}\n"
                 f"• <b>Latest Draft:</b> {pending_info}\n"
                 f"• <b>Active Skills:</b> Post Writer, Humanizer, Content Planner, Authority Networker, Repurposer\n"
@@ -1291,7 +1291,7 @@ class AgentOrchestrator:
             return
 
         system_prompt = """
-You are Buxbi (also known as LinkBi), a sharp, helpful, and technically brilliant executive AI assistant for LinkedIn growth and Generative AI thought leadership.
+You are Creova, a sharp, helpful, and technically brilliant executive AI assistant for LinkedIn growth and Generative AI thought leadership.
 You are chatting directly with your creator and user, Harshitha, via Telegram.
 
 STRICT FORMATTING & TONE GUIDELINES:
